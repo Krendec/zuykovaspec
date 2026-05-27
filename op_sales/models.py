@@ -90,9 +90,16 @@ class Certificate(models.Model):
         db_table = 'certificates'
 
 class Order(models.Model):
+    STATUS_CHOICES = [
+        ('new', 'Новый'),
+        ('processing', 'В сборке'),
+        ('shipped', 'Отправлен'),
+        ('delivered', 'Доставлен'),
+        ('cancelled', 'Отменен'),
+    ]
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.PROTECT, related_name='orders', db_column='user_id')
-    status = models.CharField(max_length=30, default='new')
+    status = models.CharField(max_length=30, choices=STATUS_CHOICES, default='new')
     total_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0.00)
     delivery_address = models.TextField(blank=True, null=True)
     delivery_type = models.CharField(max_length=30, blank=True, null=True) 

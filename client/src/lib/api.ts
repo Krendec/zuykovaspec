@@ -15,6 +15,7 @@ export async function fetchWithAuth(endpoint: string, options: RequestInit = {})
     const response = await fetch(`${BASE_URL}${endpoint}`, {
         ...options,
         headers,
+        cache: 'no-store',
     });
 
     if (!response.ok) {

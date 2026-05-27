@@ -26,7 +26,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Order
-        fields = ['id', 'status', 'total_amount', 'delivery_address', 'delivery_type', 'tracking_number', 'created_at', 'items']
+        fields = ['id', 'status', 'total_amount', 'delivery_address', 'planned_delivery_date', 'delivery_type', 'tracking_number', 'created_at', 'items']
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, required=True)

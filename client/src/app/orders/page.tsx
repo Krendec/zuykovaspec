@@ -21,6 +21,7 @@ interface Order {
     delivery_address: string;
     delivery_type: string;
     tracking_number: string | null;
+    planned_delivery_date: string | null;
     items: OrderItem[];
 }
 
@@ -40,7 +41,10 @@ const DELIVERY_MAP: Record<string, string> = {
 };
 
 export default function OrdersPage() {
-    const { data: orders, error, isLoading } = useSWR<Order[]>('/orders/', fetcher);
+    const { data: orders, error, isLoading } = useSWR<Order[]>('/orders/', fetcher, {
+        refreshInterval: 5000 // Автообновление каждые 5 секунд
+    });
+    
     const [expandedOrders, setExpandedOrders] = useState<Set<string>>(new Set());
 
     const toggleOrder = (orderId: string) => {
@@ -100,7 +104,7 @@ export default function OrdersPage() {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="mt-4">
+                                        <div className="mt-4 px-5 pb-5">
                                             <button 
                                                 onClick={() => window.open(`/orders/${order.id}/invoice`, '_blank')}
                                                 className="text-sm bg-blue-50 text-blue-700 font-medium px-4 py-2 rounded border border-blue-200 hover:bg-blue-100 transition flex items-center gap-2"
@@ -116,6 +120,12 @@ export default function OrdersPage() {
                                                         <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Доставка</h3>
                                                         <p className="text-sm text-gray-800 mb-1 font-medium">{DELIVERY_MAP[order.delivery_type] || order.delivery_type}</p>
                                                         <p className="text-sm text-gray-600">{order.delivery_address}</p>
+                                                        {order.planned_delivery_date && (
+                                                            <p className="text-sm mt-2 text-gray-700">
+                                                                <span className="text-gray-500">Планируемая дата: </span>
+                                                                <span className="font-medium">{new Date(order.planned_delivery_date).toLocaleDateString('ru-RU')}</span>
+                                                            </p>
+                                                        )}
                                                         {order.tracking_number && (
                                                             <p className="text-sm mt-2">
                                                                 <span className="text-gray-500">Трек-номер: </span>
